@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tools"
+version = "0.1.0"
+description = "Tools for analyzing SOLPS_ITER simulations"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [{ name = "G. Ronchi" }]
+dependencies = [
+    "numpy>=1.22",
+    "scipy>=1.8",
+    "xarray",
+]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.5"]
+dev  = ["pytest>=7", "scipy>=1.8", "matplotlib>=3.5"]
+docs = ["sphinx>=7.2", "furo>=2024.1"]
+
+[tool.setuptools]
+packages = ["solps_tools", "solps_tools.b2", "solps_tools.eirene"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = ["scratch", "tests/scratch", "conference"]
