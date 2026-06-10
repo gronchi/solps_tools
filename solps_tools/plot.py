@@ -159,7 +159,7 @@ def _format_matplotlib_axes(ax, mesh=None):
 
 def plot_spatial(sim, var_name, ax=None, log_scale=True, cmap='viridis',
                  vmin=None, vmax=None, title=None, show_separatrix=True,
-                 colorbar_label=None, extend=None, norm=None, **kwargs):
+                 colorbar_label=None, extend=None, norm=None, show_colorbar=True, **kwargs):
     """
     High-fidelity grid rendering using PolyCollection.
     """
@@ -218,5 +218,6 @@ def plot_spatial(sim, var_name, ax=None, log_scale=True, cmap='viridis',
         ax.set_xlim(min_r, max_r)
         ax.set_ylim(min_z, max_z)
 
-    fig.colorbar(collection, ax=ax, label=label_str, extend=extend)
+    if show_colorbar:
+        fig.colorbar(collection, ax=ax, label=label_str, extend=extend)
     return ax, collection
